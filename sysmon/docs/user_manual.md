@@ -43,7 +43,8 @@ copy this line into it and press <kbd>Enter</kbd>:
 pip install --user "https://github.com/jollivierill/ill-in5-utils/archive/refs/heads/main.zip#subdirectory=sysmon"
 ```
 
-The last line of the answer should be `Successfully installed ill-sysmon-1.0.0`.
+The answer should contain `Successfully installed ill-sysmon-1.0.0`. A warning saying that
+a directory *is not on PATH* may come with it: step 2 deals with it.
 
 **Step 2.** Check that the command is found:
 
@@ -52,6 +53,21 @@ sysmon --version
 ```
 
 The answer should be `sysmon 1.0.0`.
+
+If it is `sysmon: command not found`, the terminal does not look in the directory where
+`sysmon` was installed, `.local/bin` in your home directory. Add this directory to the list
+of places to search, the `PATH`. Copy these two lines, **once only**:
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+The first line adds the setting at the end of the file `~/.bashrc`, which each new terminal
+reads. The second applies it to the present terminal. Then try `sysmon --version` again.
+
+> Copy the first line exactly, with its quotes and with `>>`. A single `>` would erase
+> the content of your `.bashrc`.
 
 If one of these steps gives an error, look for its message in
 [section 8](#8-troubleshooting-and-faq).
@@ -271,11 +287,13 @@ on your own screen, if the remote computer allows it.
 
 ### `sysmon: command not found`
 
-The installation worked, but the terminal does not look in the right directory,
-`.local/bin` in your home directory. On Ubuntu, log out of your session and log in again:
-this is enough if the directory did not exist before.
+The installation worked, but the directory `~/.local/bin` is not in your `PATH`. Add it with
+the two lines given in [section 2](#2-installation), step 2.
 
-If it does not help, or to start `sysmon` at once:
+These lines are for `bash`, the usual shell of Ubuntu. If `echo $SHELL` answers `/bin/zsh`,
+replace `.bashrc` by `.zshrc` in both.
+
+To start `sysmon` without changing anything:
 
 ```bash
 python3 -m sysmon

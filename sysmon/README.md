@@ -30,8 +30,15 @@ pip install --user .
 To update, run the same command with `--force-reinstall`. To remove it:
 `pip uninstall ill-sysmon`.
 
-The `sysmon` command goes to `~/.local/bin`. If it is not found, add this directory
-to your `PATH` or use `python3 -m sysmon`.
+The `sysmon` command goes to `~/.local/bin`. If it is not found, add this directory to
+your `PATH`, once:
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+or use `python3 -m sysmon`.
 
 On Ubuntu ≥ 23.04, the system `pip` refuses this with *externally-managed-environment*.
 Install in a virtual or conda environment, or add `--break-system-packages` (with
