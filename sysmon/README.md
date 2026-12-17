@@ -1,0 +1,86 @@
+# sysmon
+
+Light system monitor for Linux: CPU load, memory use and network bandwidth over
+a sliding time window, with a pop-up when memory is almost full.
+
+- A small window when a graphical display is available (local, or `ssh -X`),
+  otherwise a display in the terminal (plain `ssh`).
+- Python ≥ 3.8 and nothing else: no dependency, nothing to compile, no root
+  privileges. Values are read directly from `/proc`.
+
+## Install
+
+From this directory:
+
+```bash
+pip install --user .
+```
+
+The `sysmon` command goes to `~/.local/bin`. If it is not found, add this directory
+to your `PATH` or use `python3 -m sysmon`.
+
+On Ubuntu ≥ 23.04, the system `pip` refuses this with *externally-managed-environment*.
+Install in a virtual or conda environment, or add `--break-system-packages` (with
+`--user`, nothing is written outside your home directory).
+
+### On a remote machine
+
+Build the package once, then copy this single file. No internet access is needed
+on the remote machine.
+
+```bash
+pip wheel . --no-deps -w dist
+scp dist/ill_sysmon-1.0.0-py3-none-any.whl remote:
+ssh remote pip install --user ./ill_sysmon-1.0.0-py3-none-any.whl
+ssh -t remote .local/bin/sysmon
+```
+
+If the remote machine has no `pip`, the file runs without being installed:
+
+```bash
+PYTHONPATH=ill_sysmon-1.0.0-py3-none-any.whl python3 -m sysmon
+```
+
+## Use
+
+```bash
+sysmon                      # last 2 minutes, one measurement per second
+sysmon -w 10m -i 2s         # last 10 minutes, one measurement every 2 s
+sysmon -n eth1              # a given network interface (or: all)
+sysmon --warn 70            # warn from 70 % of memory
+sysmon --tui                # terminal display, even if a window is possible
+```
+
+| Option | Meaning | Default |
+|---|---|---|
+| `-w`, `--window` | width of the sliding window (`90s`, `5m`, `1h`) | `2m` |
+| `-i`, `--interval` | time between measurements | `1s`, or window/600 if longer |
+| `-n`, `--iface` | network interface, or `all` | the one of the default route |
+| `--warn`, `--critical` | memory thresholds, in % | 85, 95 |
+| `-g`, `--gui` / `-t`, `--tui` | force the window / the terminal display | automatic |
+| `--dark` | dark colours for the window | |
+
+`q` quits. In the window, move the mouse over the curves to read past values.
+
+## What is measured
+
+- **CPU**: mean load of all cores. 100 % means that all of them are busy.
+- **Memory**: what programs use and cannot be freed, i.e. total − available. The
+  disk cache is not counted, since the kernel frees it on demand.
+- **Network**: received (↓) and sent (↑), with 1 kB = 1000 bytes.
+
+The memory pop-up lists the programs using the most memory. It appears once when a
+threshold is crossed, and again only after memory has dropped 3 points below it.
+
+## Development
+
+```bash
+pip install -e ".[test]" && pytest
+```
+
+`core.py` holds the measurements, history and alert; `gui.py` and `tui.py` are the
+two displays. `sysmon_v1.py`, `sysmon_v2.py` and `test_psutils*` are the first drafts.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
