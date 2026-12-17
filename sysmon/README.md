@@ -10,11 +10,20 @@ a sliding time window, with a pop-up when memory is almost full.
 
 ## Install
 
-From this directory:
+From GitHub (needs `git`):
+
+```bash
+pip install --user "git+https://github.com/jollivierill/ill-in5-utils.git#subdirectory=sysmon"
+```
+
+or from this directory, in a copy of the repository:
 
 ```bash
 pip install --user .
 ```
+
+To update, run the same command with `--force-reinstall`. To remove it:
+`pip uninstall ill-sysmon`.
 
 The `sysmon` command goes to `~/.local/bin`. If it is not found, add this directory
 to your `PATH` or use `python3 -m sysmon`.
@@ -23,10 +32,9 @@ On Ubuntu ≥ 23.04, the system `pip` refuses this with *externally-managed-envi
 Install in a virtual or conda environment, or add `--break-system-packages` (with
 `--user`, nothing is written outside your home directory).
 
-### On a remote machine
+### On a remote machine without internet access
 
-Build the package once, then copy this single file. No internet access is needed
-on the remote machine.
+From this directory, build the package once, then copy this single file.
 
 ```bash
 pip wheel . --no-deps -w dist
