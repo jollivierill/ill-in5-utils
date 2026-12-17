@@ -22,8 +22,8 @@ git clone https://github.com/jollivierill/ill-in5-utils.git
 pip install --user ./ill-in5-utils/sysmon
 ```
 
-Then run `sysmon`. Its [README](sysmon/README.md) covers the options, machines without
-internet access, and what to do if `pip` refuses to install or the command is not found.
+Then run `sysmon`. Its [user manual](sysmon/docs/user_manual.md) explains it step by step, for
+beginners; its [README](sysmon/README.md) is a summary.
 
 ## Licence
 

@@ -8,6 +8,11 @@ a sliding time window, with a pop-up when memory is almost full.
 - Python ≥ 3.8 and nothing else: no dependency, nothing to compile, no root
   privileges. Values are read directly from `/proc`.
 
+![The sysmon window](docs/figures/window.png)
+
+New to this kind of tool, or to the terminal? The [user manual](docs/user_manual.md)
+explains everything step by step.
+
 ## Install
 
 From GitHub (needs `git`):
@@ -87,7 +92,7 @@ pip install -e ".[test]" && pytest
 ```
 
 `core.py` holds the measurements, history and alert; `gui.py` and `tui.py` are the
-two displays.
+two displays. `docs/make_figures.py` makes the figures of the manual.
 
 ## Licence
 
