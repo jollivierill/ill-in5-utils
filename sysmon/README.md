@@ -87,7 +87,7 @@ pip install -e ".[test]" && pytest
 ```
 
 `core.py` holds the measurements, history and alert; `gui.py` and `tui.py` are the
-two displays. `sysmon_v1.py`, `sysmon_v2.py` and `test_psutils*` are the first drafts.
+two displays.
 
 ## Licence
 

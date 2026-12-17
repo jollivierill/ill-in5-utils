@@ -6,3 +6,6 @@ dist/
 .pytest_cache/
 .ipynb_checkpoints/
 .venv/
+
+# first drafts, kept locally only
+legacy/
