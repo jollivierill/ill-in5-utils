@@ -9,3 +9,6 @@ dist/
 
 # first drafts, kept locally only
 legacy/
+
+# prompts for the AI assistant
+prompt*.md
